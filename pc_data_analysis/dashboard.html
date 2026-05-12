@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Data Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f2f6fb; color: #222; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    h1, h2 { margin: 0 0 16px; }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #fff; border-radius: 12px; padding: 18px; box-shadow: 0 8px 24px rgba(32, 40, 75, 0.08); }
+    .chart-card { padding: 18px 12px 20px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(32, 40, 75, 0.08); }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #edf1f7; }
+    th { background: #f7f9fc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>PC Data Dashboard</h1>
+    <p>Interactive summary based on <strong>pc_data.csv</strong>.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h2>Total rows</h2>
+        <p style="font-size: 2rem; margin: 0;">10000</p>
+      </div>
+      <div class="card">
+        <h2>Top continent</h2>
+        <p style="font-size: 1.5rem; margin: 0;">Africa</p>
+        <p style="margin: .5rem 0 0;">5087 records</p>
+      </div>
+      <div class="card">
+        <h2>Top PC make</h2>
+        <p style="font-size: 1.5rem; margin: 0;">Acer</p>
+        <p style="margin: .5rem 0 0;">1033 records</p>
+      </div>
+      <div class="card">
+        <h2>Purchase date range</h2>
+        <p style="margin: 0;">2021-03-12 → 2024-03-11</p>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <h2>Records by Continent</h2>
+      <canvas id="continentChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+      <h2>Top 10 PC Makes</h2>
+      <canvas id="makeChart"></canvas>
+    </div>
+
+    <div class="card chart-card">
+      <h2>Top Payment Methods</h2>
+      <canvas id="paymentChart"></canvas>
+    </div>
+
+    <h2>Numeric summary</h2>
+    <table>
+      <thead>
+        <tr><th>Field</th><th>Count</th><th>Mean</th><th>Median</th><th>Min</th><th>Max</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Shop Age</td><td>10000</td><td>5.49</td><td>5.00</td><td>1.00</td><td>10.00</td></tr>
+<tr><td>Cost Price</td><td>10000</td><td>16172.15</td><td>16097.00</td><td>2502.00</td><td>29998.00</td></tr>
+<tr><td>Sale Price</td><td>10000</td><td>19678.16</td><td>19651.00</td><td>4633.00</td><td>34938.00</td></tr>
+<tr><td>Discount Amount</td><td>10000</td><td>497.71</td><td>498.00</td><td>0.00</td><td>1000.00</td></tr>
+<tr><td>Finance Amount</td><td>10000</td><td>8348.15</td><td>0.00</td><td>0.00</td><td>49979.00</td></tr>
+<tr><td>RAM</td><td>10000</td><td>7.49</td><td>8.00</td><td>2.00</td><td>16.00</td></tr>
+<tr><td>Credit Score</td><td>10000</td><td>624.97</td><td>626.00</td><td>400.00</td><td>850.00</td></tr>
+<tr><td>Cost of Repairs</td><td>10000</td><td>750.55</td><td>0.00</td><td>0.00</td><td>5000.00</td></tr>
+<tr><td>Total Sales per Employee</td><td>10000</td><td>505.37</td><td>507.00</td><td>10.00</td><td>1000.00</td></tr>
+<tr><td>PC Market Price</td><td>10000</td><td>17936.22</td><td>17910.50</td><td>2604.00</td><td>34604.00</td></tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const continentConfig = {
+      type: 'bar',
+      data: { labels: ['Africa', 'North America'], datasets: [{ label: 'Records', data: [5087, 4913], backgroundColor: '#4a7bf7' }]},
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    };
+
+    const makeConfig = {
+      type: 'bar',
+      data: { labels: ['Acer', 'Microsoft', 'HP', 'Apple', 'MSI', 'Asus', 'Samsung', 'Dell', 'Lenovo', 'Toshiba'], datasets: [{ label: 'Count', data: [1033, 1030, 1014, 1012, 1010, 1009, 1000, 977, 970, 945], backgroundColor: '#2dbf84' }]},
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    };
+
+    const paymentConfig = {
+      type: 'doughnut',
+      data: { labels: ['Cash', 'Finance', 'Bank Transfer'], datasets: [{ label: 'Count', data: [3335, 3333, 3332], backgroundColor: ['#4a7bf7','#2dbf84','#f7b500','#f27069','#7a4bf7','#39a1f7'] }]},
+      options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+    };
+
+    new Chart(document.getElementById('continentChart'), continentConfig);
+    new Chart(document.getElementById('makeChart'), makeConfig);
+    new Chart(document.getElementById('paymentChart'), paymentConfig);
+  </script>
+</body>
+</html>
