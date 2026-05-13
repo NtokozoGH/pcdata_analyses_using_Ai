@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Date Distribution</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #f7f9fc; color: #222; }
+    .chart-card { background: #fff; border-radius: 12px; box-shadow: 0 10px 24px rgba(32, 40, 75, 0.08); padding: 24px; max-width: 900px; margin: auto; }
+    h1 { text-align: center; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <div class="chart-card">
+    <h1>Purchase Date Distribution by Month</h1>
+    <canvas id="purchaseDateChart"></canvas>
+  </div>
+  <script>
+    const data = {
+      labels: ['2021-03-01', '2021-04-01', '2021-05-01', '2021-06-01', '2021-07-01', '2021-08-01', '2021-09-01', '2021-10-01', '2021-11-01', '2021-12-01', '2022-01-01', '2022-02-01', '2022-03-01', '2022-04-01', '2022-05-01', '2022-06-01', '2022-07-01', '2022-08-01', '2022-09-01', '2022-10-01', '2022-11-01', '2022-12-01', '2023-01-01', '2023-02-01', '2023-03-01', '2023-04-01', '2023-05-01', '2023-06-01', '2023-07-01', '2023-08-01', '2023-09-01', '2023-10-01', '2023-11-01', '2023-12-01', '2024-01-01', '2024-02-01', '2024-03-01'],
+      datasets: [{
+        label: 'Rows per month',
+        data: [189, 255, 237, 265, 293, 278, 301, 245, 290, 274, 290, 288, 295, 257, 258, 255, 317, 253, 262, 276, 271, 245, 311, 266, 313, 300, 302, 278, 279, 283, 284, 294, 268, 285, 288, 266, 89],
+        backgroundColor: 'rgba(74, 123, 247, 0.7)',
+        borderColor: 'rgba(74, 123, 247, 1)',
+        borderWidth: 1,
+      }]
+    };
+
+    new Chart(document.getElementById('purchaseDateChart'), {
+      type: 'bar',
+      data,
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true }, x: { ticks: { maxRotation: 45, minRotation: 45 } } }
+      }
+    });
+  </script>
+</body>
+</html>
